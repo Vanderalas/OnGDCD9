@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F4F6F5;
+    color: #14211E;
+  }
+
+  body {
+    background-image: radial-gradient(rgba(20, 33, 30, 0.055) 1px, transparent 1px);
+    background-size: 24px 24px;
+    min-height: 100vh;
+  }
+}
+
+/* Tactile 3D Flashcard flip using compositor-only transforms */
+.perspective-1000 {
+  perspective: 1200px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Gentle tactile shake for wrong answer */
+@keyframes softShake {
+  0%, 100% { transform: translateX(0); }
+  22% { transform: translateX(-6px); }
+  45% { transform: translateX(6px); }
+  68% { transform: translateX(-4px); }
+  85% { transform: translateX(3px); }
+}
+
+.animate-shake {
+  animation: softShake 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Subtle pop for correct match or combo bump */
+@keyframes softPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.035); }
+  100% { transform: scale(1); }
+}
+
+.animate-pop {
+  animation: softPop 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Slide-up settle for question transitions */
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-card-enter {
+  animation: cardEnter 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .transform-style-3d,
+  .animate-shake,
+  .animate-pop,
+  .animate-card-enter {
+    animation: none !important;
+    transition: none !important;
+  }
+}

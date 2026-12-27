@@ -1,0 +1,6 @@
+{
+  "name": "Ôn Nhanh GDCD",
+  "description": "Biến 60 câu trắc nghiệm GDCD 9 thành trò chơi ghi nhớ nhanh: luyện trí nhớ lặp lại, thử thách 60 giây, lật thẻ flashcard và ghép cặp từ khóa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
